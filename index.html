@@ -36,9 +36,33 @@
     header h1 { margin: 0; font-size: 2rem; }
     header p { margin-top: 0.5rem; opacity: 0.9; }
 
+    /* Estándar para títulos h2 para mantener jerarquía visual */
+    h2 {
+      font-size: 1.2rem;
+      color: #2d3748;
+    }
+
+    /* Nombre de la sala más grande que las cabeceras */
+    .room-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1a365d;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Contenedor del botón superior derecho */
+    .top-actions-container {
+      max-width: 900px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
     .container {
       max-width: 900px;
-      margin: 2rem auto;
+      margin: 1rem auto 2rem;
       padding: 0 1rem;
     }
 
@@ -89,7 +113,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.8rem;
+      padding: 1rem 0.8rem;
       border-bottom: 1px solid #edf2f7;
       flex-wrap: wrap;
       gap: 10px;
@@ -108,8 +132,45 @@
       font-size: 0.85rem;
       font-weight: bold;
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 6px;
     }
+
+    /* Estilos del Modal del Panel del Anfitrión */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .btn-close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: #718096;
+      padding: 0.5rem 1rem;
+    }
+    .btn-close-modal:hover { background-color: #4a5568; }
   </style>
 </head>
 <body>
@@ -125,21 +186,13 @@
     </div>
   </header>
 
-  <main class="container">
-    <!-- Sección del Anfitrión -->
-    <script type="text/javascript">
-      // Sincronización de interfaz limpia
-    </script>
-    <section class="card">
-      <h2>Panel del Anfitrión</h2>
-      <p>Crea una nueva sala de conferencia con tiempo 100% ilimitado:</p>
-      <div class="form-group">
-        <input type="text" id="roomNameInput" placeholder="Nombre o Tema de la Sala (ej. Asamblea Distrital)">
-        <button onclick="crearSala()">Crear Sala Ilimitada</button>
-      </div>
-    </section>
+  <!-- Botón de acceso al Panel del Anfitrión ubicado debajo de la franja azul, a la derecha -->
+  <div class="top-actions-container">
+    <button onclick="openHostPanel()" style="background-color: #1a365d;">⚙️ Panel del Anfitrión</button>
+  </div>
 
-    <!-- Sección de Salas Disponibles para Usuarios -->
+  <main class="container">
+    <!-- Sección de Salas Disponibles para Usuarios (Página Principal) -->
     <section class="card">
       <h2>Salas Activas</h2>
       <ul id="roomsList" class="rooms-list">
@@ -147,6 +200,27 @@
       </ul>
     </section>
   </main>
+
+  <!-- Modal / Sección del Panel del Anfitrión -->
+  <div id="hostModal" class="modal">
+    <div class="modal-content">
+      <button class="btn-close-modal" onclick="closeHostPanel()">✕ Cerrar</button>
+      
+      <h2>Panel del Anfitrión</h2>
+      <p>Crea una nueva sala de conferencia con tiempo 100% ilimitado:</p>
+      <div class="form-group">
+        <input type="text" id="roomNameInput" placeholder="Nombre o Tema de la Sala (ej. Asamblea Distrital)">
+        <button onclick="crearSala()">Crear Sala Ilimitada</button>
+      </div>
+
+      <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #edf2f7;">
+
+      <h2>Gestión de Salas Activas</h2>
+      <ul id="hostRoomsList" class="rooms-list">
+        <li>Cargando salas...</li>
+      </ul>
+    </div>
+  </div>
 
   <!-- Módulo de Firebase y Lógica -->
   <script type="module">
@@ -167,6 +241,15 @@
     // Inicializar Firebase y Firestore
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
+    // Funciones globales para abrir y cerrar el modal del anfitrión
+    window.openHostPanel = function() {
+      document.getElementById('hostModal').style.display = 'flex';
+    };
+
+    window.closeHostPanel = function() {
+      document.getElementById('hostModal').style.display = 'none';
+    };
 
     // Crear sala WebRTC Ilimitada
     window.crearSala = async function() {
@@ -196,15 +279,19 @@
       }
     };
 
-    // Escuchar cambios en tiempo real
+    // Escuchar cambios en tiempo real y actualizar ambas listas (Principal y Anfitrión)
     function escucharSalas() {
       const listElement = document.getElementById('roomsList');
+      const hostListElement = document.getElementById('hostRoomsList');
 
       onSnapshot(collection(db, "salas"), (snapshot) => {
         listElement.innerHTML = '';
+        if (hostListElement) hostListElement.innerHTML = '';
         
         if (snapshot.empty) {
-          listElement.innerHTML = '<li>No hay salas activas en este momento.</li>';
+          const emptyMsg = '<li>No hay salas activas en este momento.</li>';
+          listElement.innerHTML = emptyMsg;
+          if (hostListElement) hostListElement.innerHTML = emptyMsg;
           return;
         }
 
@@ -212,25 +299,40 @@
           const sala = docSnap.data();
           const docId = docSnap.id;
 
-          const li = document.createElement('li');
-          li.innerHTML = `
+          // 1. Renderizado para la página principal (Solo Botón de Unirse, SIN botón de eliminar)
+          const liPublic = document.createElement('li');
+          liPublic.innerHTML = `
             <div>
-              <strong>${sala.titulo}</strong><br>
+              <span class="room-title">${sala.titulo}</span>
               <span class="info-badge">Tiempo Ilimitado (WebRTC)</span>
             </div>
             <div class="actions">
               <button class="btn-join" onclick="unirseASala('${sala.id}')">Unirse a la Conferencia</button>
-              <button class="btn-danger" onclick="eliminarSala('${docId}')">Eliminar</button>
             </div>
           `;
-          listElement.appendChild(li);
+          listElement.appendChild(liPublic);
+
+          // 2. Renderizado para el Panel del Anfitrión (Botón de Unirse + Botón de Eliminar)
+          if (hostListElement) {
+            const liHost = document.createElement('li');
+            liHost.innerHTML = `
+              <div>
+                <span class="room-title">${sala.titulo}</span>
+                <span class="info-badge">Tiempo Ilimitado (WebRTC)</span>
+              </div>
+              <div class="actions">
+                <button class="btn-join" onclick="unirseASala('${sala.id}')">Unirse a la Conferencia</button>
+                <button class="btn-danger" onclick="eliminarSala('${docId}')">Eliminar</button>
+              </div>
+            `;
+            hostListElement.appendChild(liHost);
+          }
         });
       });
     }
 
     // Abrir la sala asegurando que el panel incluya retorno de video local
     window.unirseASala = function(roomId) {
-      // El parámetro &showgrid ayuda a desplegar todas las fuentes de video activas juntas, incluyéndote a ti
       const urlNinja = `https://vdo.ninja/?room=${roomId}&showgrid`;
       window.open(urlNinja, '_blank');
     };

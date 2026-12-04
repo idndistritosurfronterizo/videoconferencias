@@ -231,12 +231,12 @@
       <article class="step">
         <div class="num">2</div>
         <h3>Escribe tu nombre</h3>
-        <p>Al abrirse la sala, antes de entrar te pide tu nombre en una ventanita: escríbelo y confirma. Ese es el nombre que verá el anfitrión; si lo dejas vacío, no sabrá quién eres.</p>
+        <p>Al abrirse el enlace, la sala te pide tu nombre en una ventanita: escríbelo y confirma. Ese es el nombre que verá el anfitrión; si lo dejas vacío, no sabrá quién eres.</p>
       </article>
       <article class="step">
         <div class="num">3</div>
-        <h3>Permite el micrófono y entra</h3>
-        <p>Toca START y permite el micrófono (y la cámara solo si tu enlace la incluye). Ya estás dentro: escucha la reunión y habla cuando te den la palabra; si no vas a hablar, deja el micrófono en silencio.</p>
+        <h3>Permite el micrófono y ya estás dentro</h3>
+        <p>No hay más pantallas: en cuanto confirmas tu nombre entras directo a la sala. Solo permite el micrófono (y la cámara solo si tu enlace la incluye) cuando el navegador te lo pida. Ya dentro, escucha la reunión y habla cuando te den la palabra; si no vas a hablar, deja el micrófono en silencio.</p>
       </article>
     </div>
   </section>
@@ -349,18 +349,25 @@
       .slice(0, 32);
   }
   function modeInfo(value, hostId){
-    /* &label sin valor: al abrir el enlace, la sala pide el nombre de cada
-       invitado antes de entrar, y ese nombre es el que ve el anfitrión.
-       En reunión grande, &broadcast=<id del anfitrión> hace que los invitados
-       vean solo el video del anfitrión, sin necesidad de un director. */
-    if(value === 'pequena') return { label:'Video para todos', guestParams:'&showgrid&label', note:'Todos con video',
-      guestDesc:'Quien entra con este enlace entra con video y audio: todos se ven entre sí. Al entrar, la sala le pide su nombre: así el anfitrión sabe quién es cada quien.',
+    /* Ingreso del invitado en tres toques: clic en el enlace, escribir su
+       nombre y entrar directo. &label sin valor: al abrir el enlace, la sala
+       pide el nombre de cada invitado antes de entrar, y ese nombre es el
+       que ve el anfitrión. &autostart salta la pantalla de preparación de
+       VDO.Ninja ("Join Room with Camera", con sus listas de cámara y
+       micrófono y el botón START): en cuanto el nombre está puesto y el
+       dispositivo listo, el invitado entra solo, igual que el anfitrión.
+       &videodevice=1 / &audiodevice=1 dejan cámara y micrófono en el
+       predeterminado, sin nada que elegir. En reunión grande,
+       &broadcast=<id del anfitrión> hace que los invitados vean solo el
+       video del anfitrión, sin necesidad de un director. */
+    if(value === 'pequena') return { label:'Video para todos', guestParams:'&showgrid&label&autostart&videodevice=1&audiodevice=1', note:'Todos con video',
+      guestDesc:'Quien entra con este enlace solo escribe su nombre y entra directo, sin pantallas de configuración: entra con video y audio, y todos se ven entre sí. El nombre que escribe es el que ve el anfitrión.',
       hostDesc:'Solo para quien dirige: un clic en “Entrar a la sala” y listo. El navegador pide permiso de cámara y micrófono una sola vez y entras directo, como un participante más: te ves en grande y ves a todos con su nombre, sin paneles ni pantallas extra.' };
-    if(value === 'audio') return { label:'Solo audio', guestParams:'&showgrid&novideo&label', note:'Solo audio',
-      guestDesc:'Quien entra con este enlace entra solo con audio, sin video: nadie usa cámara en esta sala. Al entrar, la sala le pide su nombre: así el anfitrión sabe quién es cada quien.',
+    if(value === 'audio') return { label:'Solo audio', guestParams:'&showgrid&novideo&label&autostart&audiodevice=1', note:'Solo audio',
+      guestDesc:'Quien entra con este enlace solo escribe su nombre y entra directo, sin pantallas de configuración: entra solo con su voz, sin video; nadie usa cámara en esta sala. El nombre que escribe es el que ve el anfitrión.',
       hostDesc:'Solo para quien dirige: un clic en “Entrar a la sala” y listo. El navegador pide permiso de micrófono una sola vez y entras directo, solo con tu voz, sin paneles ni pantallas extra.' };
-    return { label:'Reunión grande · solo se ve al anfitrión', guestParams:'&broadcast' + (hostId ? '=' + hostId : '') + '&label', note:'Todos ven solo al anfitrión',
-      guestDesc:'Quien entra con este enlace ve únicamente al anfitrión y escucha a todos. Al entrar, la sala le pide su nombre: así el anfitrión sabe quién es. Puede prender su cámara para saludar: solo el anfitrión lo ve.',
+    return { label:'Reunión grande · solo se ve al anfitrión', guestParams:'&broadcast' + (hostId ? '=' + hostId : '') + '&label&autostart&videodevice=1&audiodevice=1', note:'Todos ven solo al anfitrión',
+      guestDesc:'Quien entra con este enlace solo escribe su nombre y entra directo, sin pantallas de configuración: ve únicamente al anfitrión y escucha a todos. El nombre que escribe es el que ve el anfitrión. Puede prender su cámara para saludar: solo el anfitrión lo ve.',
       hostDesc:'Solo para quien dirige: un clic en “Entrar a la sala” y listo. El navegador pide permiso de cámara y micrófono una sola vez y entras directo: te ves en grande, eres el único que los invitados ven, y tú sí ves a los que prendan su cámara, cada uno con su nombre. Sin paneles ni pantallas extra.' };
   }
   function buildLinks(roomId, mode, hostName){
@@ -507,7 +514,7 @@
     document.getElementById('directorLink').value = links.director;
     document.getElementById('openDirector').href = links.director;
     document.getElementById('resultTitle').textContent = 'Sala lista: ' + name;
-    var waText = 'Te invito a la reunión "' + name + '" del Distrito Sur Fronterizo. Entra aquí: ' + links.guest + ' — Toca el enlace, escribe tu nombre cuando la sala te lo pida, permite el micrófono y mantenlo en silencio hasta que te toque hablar.';
+    var waText = 'Te invito a la reunión "' + name + '" del Distrito Sur Fronterizo. Entra aquí: ' + links.guest + ' — Toca el enlace, escribe tu nombre cuando la sala te lo pida y entras directo: solo permite el micrófono cuando el navegador te lo pregunte, y mantenlo en silencio hasta que te toque hablar.';
     document.getElementById('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(waText);
     document.getElementById('result').classList.add('show');
     renderRooms();

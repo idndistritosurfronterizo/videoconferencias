@@ -1,355 +1,528 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Centro de Conferencias del Distrito Sur Fronterizo</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f4f6f9;
-      color: #333;
-      margin: 0;
-      padding: 0;
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Centro de Conferencias del Distrito Sur Fronterizo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f6fa; --surface:#ffffff; --surface-2:#eef3f7; --line:#dbe4ec;
+    --ink:#0f2040; --ink-2:#3d4f6b; --muted:#6b7d94;
+    --navy:#0f2040; --navy-2:#162d57; --teal:#0aa99b; --teal-dark:#078578; --teal-soft:#e2f5f2;
+    --amber:#b7791f; --amber-soft:#fdf3d7; --radius:18px;
+    --shadow:0 10px 30px rgba(15,32,64,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1424; --surface:#111f38; --surface-2:#162842; --line:#23385a;
+      --ink:#edf2f9; --ink-2:#c2cfe2; --muted:#8ea0bb;
+      --navy:#0f2040; --navy-2:#1a3563; --teal:#1ec8b8; --teal-dark:#1ec8b8; --teal-soft:#0f2e33;
+      --amber-soft:#2e2712; --shadow:0 10px 30px rgba(0,0,0,.35);
     }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.12;margin:0;letter-spacing:-.02em}
+  a{color:var(--teal-dark)}
+  button,input,select{font:inherit}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 56px}
 
-    header {
-      background-color: #1a365d;
-      color: white;
-      text-align: center;
-      padding: 2rem 1rem;
-    }
+  /* Top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .mark{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+  @media (prefers-color-scheme: dark){.mark{background:var(--teal);color:#06231f}}
+  .brand b{font-family:"Sora",sans-serif;font-size:.92rem;line-height:1.2;display:block}
+  .brand span{font-size:.82rem;color:var(--muted);display:block}
+  .top-links{display:flex;gap:8px;flex-wrap:wrap}
+  .top-links a{font-size:.88rem;font-weight:700;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:10px 14px;border-radius:999px}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn-create{background:var(--teal);color:#04211d !important;font-weight:800;font-size:.9rem;text-decoration:none;padding:10px 18px;border-radius:999px;display:inline-flex;align-items:center;min-height:44px;box-shadow:0 6px 16px rgba(10,169,155,.28)}
+  [hidden]{display:none !important}
+  .backlink{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:800;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:10px 16px;border-radius:999px;min-height:44px}
+  #viewAdmin section{margin-top:20px}
+  #salas{margin-top:24px}
 
-    .header-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 15px;
-    }
+  /* Hero — fondo azul profundo con luces cálidas y el emblema nazareno:
+     la llama del Espíritu Santo sobre la Biblia abierta. */
+  .hero{margin-top:14px;position:relative;overflow:hidden;border-radius:20px;color:#f2f6ff;
+    background:
+      radial-gradient(430px 210px at 10% -30%,rgba(240,190,90,.40),rgba(240,190,90,0) 62%),
+      radial-gradient(540px 270px at 90% -45%,rgba(70,150,255,.38),rgba(70,150,255,0) 65%),
+      radial-gradient(320px 190px at 72% 135%,rgba(30,200,184,.18),rgba(30,200,184,0) 70%),
+      linear-gradient(118deg,#0a1c40 0%,#123064 55%,#0c2148 100%);
+    border:1px solid #1e3a6e;box-shadow:var(--shadow)}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;
+    background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.5px),radial-gradient(rgba(255,220,150,.55) 1px,transparent 1.5px);
+    background-size:130px 92px,190px 140px;background-position:12px 8px,64px 30px}
+  .hero-copy{position:relative;padding:20px 26px 22px;display:flex;align-items:center;gap:20px}
+  .hero-emblem{flex:0 0 auto;width:96px;height:auto;filter:drop-shadow(0 0 14px rgba(240,180,80,.45))}
+  .hero-text{min-width:0}
+  .creator{min-width:0}
+  .hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:700;letter-spacing:0;line-height:1.08;color:#ffffff}
+  .hero h1 .gold{color:#f0be5a}
+  .hero-sub{color:#c9d8f2;font-size:clamp(.92rem,2vw,1.02rem);font-weight:600;margin:7px 0 0;max-width:60ch}
+  @media (prefers-color-scheme: dark){
+    .hero{border-color:#24467f}
+  }
 
-    .logo {
-      width: 90px;
-      height: auto;
-      object-fit: contain;
-    }
+  .creator{background:var(--surface);color:var(--ink);padding:26px 24px 24px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);max-width:880px}
+  .creator h3{font-size:1.18rem}
+  .creator p.sub{color:var(--muted);font-size:.92rem;margin:6px 0 18px}
+  label.f{display:block;font-size:.86rem;font-weight:800;margin:14px 0 7px}
+  .input{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 13px;min-height:48px;outline:none}
+  .input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+  .modes{display:grid;gap:9px;margin-top:4px}
+  .mode{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--surface)}
+  .mode input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal-dark);flex:0 0 auto}
+  .mode:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+  .mode b{font-size:.93rem;display:block;line-height:1.3}
+  .mode span{font-size:.83rem;color:var(--ink-2);display:block;margin-top:2px;line-height:1.4}
+  .mode .tag{margin-left:auto;flex:0 0 auto;font-size:.7rem;font-weight:800;letter-spacing:.04em;background:var(--navy);color:#fff;padding:4px 8px;border-radius:999px}
+  @media (prefers-color-scheme: dark){.mode .tag{background:var(--teal);color:#06231f}}
+  .btn{width:100%;margin-top:18px;border:0;border-radius:13px;background:var(--teal);color:#04211d;font-weight:800;font-size:1rem;padding:14px 16px;cursor:pointer;min-height:52px}
+  .btn:active{transform:translateY(1px)}
+  .btn-secondary{width:100%;margin-top:9px;border:1.5px solid var(--line);border-radius:13px;background:transparent;color:var(--ink);font-weight:800;padding:12px 16px;cursor:pointer;min-height:48px}
+  .hint{font-size:.8rem;color:var(--muted);text-align:center;margin:10px 0 0}
 
-    header h1 { margin: 0; font-size: 2rem; }
-    header p { margin-top: 0.5rem; opacity: 0.9; }
+  /* Result */
+  .result{display:none;margin-top:16px;border:1.5px dashed var(--teal);background:var(--teal-soft);border-radius:16px;padding:16px}
+  .result.show{display:block}
+  .result h3{font-size:1rem;margin-bottom:4px}
+  .result p{font-size:.88rem;color:var(--ink-2);margin:0 0 12px}
+  .linkrow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  @media (max-width:560px){
+    .linkrow input{flex:1 1 100%}
+    .linkrow button,.linkrow a{flex:1 1 auto;justify-content:center}
+  }
+  .linkrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px;font-size:.82rem;min-height:44px}
+  .linkrow button,.linkrow a{flex:0 0 auto;border:0;border-radius:10px;padding:10px 13px;font-weight:800;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  .b-dark{background:var(--navy);color:#fff !important}
+  .b-teal{background:var(--teal);color:#04211d !important}
+  .b-ghost{background:var(--surface);color:var(--ink) !important;border:1px solid var(--line) !important}
+  .linklabel{font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-top:12px}
+  .linknote{font-size:.83rem;color:var(--ink-2);margin:7px 0 2px;line-height:1.45}
 
-    /* Estándar para títulos h2 para mantener jerarquía visual */
-    h2 {
-      font-size: 1.2rem;
-      color: #2d3748;
-    }
+  /* Sections */
+  section{margin-top:38px}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .sec-head h2{font-size:1.45rem}
+  .sec-head p{color:var(--muted);margin:5px 0 0;max-width:62ch;font-size:.95rem}
 
-    /* Nombre de la sala más grande que las cabeceras */
-    .room-title {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: #1a365d;
-      display: block;
-      margin-bottom: 4px;
-    }
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .room{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .room .live{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-dark)}
+  .room .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+  .room h3{font-size:1.02rem;margin:9px 0 5px}
+  .room p{font-size:.87rem;color:var(--muted);margin:0 0 14px}
+  .room .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .room .actions a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:.88rem;border-radius:10px;padding:11px 10px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .empty{grid-column:1/-1;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted)}
+  .empty b{color:var(--ink);display:block;font-family:"Sora",sans-serif;margin-bottom:4px}
 
-    /* Contenedor del botón superior derecho */
-    .top-actions-container {
-      max-width: 900px;
-      margin: 1.5rem auto 0;
-      padding: 0 1rem;
-      display: flex;
-      justify-content: flex-end;
-    }
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;margin-bottom:12px}
+  @media (prefers-color-scheme: dark){.num{background:var(--teal);color:#06231f}}
+  .step h3{font-size:1rem;margin-bottom:6px}
+  .step p{font-size:.9rem;color:var(--ink-2);margin:0}
 
-    .container {
-      max-width: 900px;
-      margin: 1rem auto 2rem;
-      padding: 0 1rem;
-    }
+  .big{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .panel h3{font-size:1.08rem;margin-bottom:10px}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .checklist li{display:flex;gap:10px;font-size:.93rem;color:var(--ink-2)}
+  .checklist li::before{content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:900;font-size:.8rem;margin-top:1px}
+  .checklist b{color:var(--ink)}
+  .callout{background:var(--amber-soft);border:1px solid #ecd9a0;border-radius:14px;padding:14px;font-size:.9rem;color:var(--ink-2);margin-top:16px}
+  @media (prefers-color-scheme: dark){.callout{border-color:#5a4a1a}}
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .stat{background:var(--surface-2);border-radius:14px;padding:14px}
+  .stat b{font-family:"Sora",sans-serif;font-size:1.5rem;display:block;line-height:1}
+  .stat span{font-size:.82rem;color:var(--muted)}
 
-    .card {
-      background: white;
-      padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-      margin-bottom: 1.5rem;
-    }
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:9px}
+  summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:44px;display:flex;align-items:center}
+  details p{color:var(--ink-2);font-size:.93rem;margin:0 0 14px}
 
-    .form-group {
-      display: flex;
-      gap: 10px;
-      margin-top: 1rem;
-    }
+  footer{margin-top:42px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.25s;z-index:20;max-width:calc(100vw - 32px);text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+  .b-danger{background:#b3261e;color:#fff !important}
+  .refresh-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;font-size:.88rem;cursor:pointer;min-height:44px}
 
-    input[type="text"] {
-      flex: 1;
-      padding: 0.8rem;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      font-size: 1rem;
-    }
+  .steps-head{margin-top:30px;margin-bottom:14px}
+  .steps-head h3{font-size:1.15rem}
+  .steps-head p{color:var(--muted);margin:4px 0 0;font-size:.93rem}
 
-    button {
-      background-color: #2b6cb0;
-      color: white;
-      border: none;
-      padding: 0.8rem 1.5rem;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    button:hover { background-color: #2c5282; }
-    .btn-danger { background-color: #e53e3e; }
-    .btn-danger:hover { background-color: #c53030; }
-
-    .btn-join { background-color: #2b6cb0; margin-right: 5px; }
-
-    .rooms-list {
-      list-style: none;
-      padding: 0;
-    }
-
-    .rooms-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 0.8rem;
-      border-bottom: 1px solid #edf2f7;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .info-badge {
-      background-color: #c6f6d5;
-      color: #22543d;
-      padding: 0.3rem 0.6rem;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      display: inline-block;
-      margin-top: 6px;
-    }
-
-    /* Estilos del Modal del Panel del Anfitrión */
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.5);
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      padding: 1rem;
-      box-sizing: border-box;
-    }
-
-    .modal-content {
-      background: white;
-      padding: 2rem;
-      border-radius: 8px;
-      max-width: 800px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    }
-
-    .btn-close-modal {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background-color: #718096;
-      padding: 0.5rem 1rem;
-    }
-    .btn-close-modal:hover { background-color: #4a5568; }
-  </style>
+  @media (max-width:820px){
+    .hero-copy{padding:18px 16px 20px;gap:14px;flex-direction:column;text-align:center}
+    .hero-emblem{width:80px}
+    .hero-sub{margin-left:auto;margin-right:auto}
+    .creator{padding:22px 18px}
+    .rooms,.steps{grid-template-columns:1fr}
+    .big{grid-template-columns:1fr}
+    .top-links{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
 </head>
 <body>
+<div class="wrap">
 
-  <header>
-    <div class="header-content">
-      <!-- Logo de la Iglesia del Nazareno -->
-      <img src="NAZ-removebg-preview.png" alt="Logo Iglesia del Nazareno" class="logo">
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+      </div>
       <div>
-        <h1>Centro de Conferencias del Distrito Sur Fronterizo</h1>
-        <p>Plataforma de Videoconferencias y Reuniones Virtuales Ilimitadas</p>
+        <b>Distrito Sur Fronterizo</b>
+        <span>Iglesia del Nazareno en México</span>
       </div>
     </div>
-  </header>
-
-  <!-- Botón de acceso al Panel del Anfitrión ubicado debajo de la franja azul, a la derecha -->
-  <div class="top-actions-container">
-    <button onclick="openHostPanel()" style="background-color: #1a365d;">⚙️ Panel del Anfitrión</button>
-  </div>
-
-  <main class="container">
-    <!-- Sección de Salas Disponibles para Usuarios (Página Principal) -->
-    <section class="card">
-      <h2>Salas Activas</h2>
-      <ul id="roomsList" class="rooms-list">
-        <li>Cargando salas activas...</li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- Modal / Sección del Panel del Anfitrión -->
-  <div id="hostModal" class="modal">
-    <div class="modal-content">
-      <button class="btn-close-modal" onclick="closeHostPanel()">✕ Cerrar</button>
-      
-      <h2>Panel del Anfitrión</h2>
-      <p>Crea una nueva sala de conferencia con tiempo 100% ilimitado:</p>
-      <div class="form-group">
-        <input type="text" id="roomNameInput" placeholder="Nombre o Tema de la Sala (ej. Asamblea Distrital)">
-        <button onclick="crearSala()">Crear Sala Ilimitada</button>
-      </div>
-
-      <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #edf2f7;">
-
-      <h2>Gestión de Salas Activas</h2>
-      <ul id="hostRoomsList" class="rooms-list">
-        <li>Cargando salas...</li>
-      </ul>
+    <div class="top-actions">
+      <a class="btn-create" href="#/admin">+ Crear sala</a>
     </div>
   </div>
 
-  <!-- Módulo de Firebase y Lógica -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+  <div id="viewHome">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-copy">
+      <img class="hero-emblem" src="data:image/png;base64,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" alt="Logo de la Iglesia del Nazareno: la paloma y la llama del Espíritu Santo sobre la Biblia abierta">
+      <div class="hero-text">
+        <h1>Centro de Conferencias del <span class="gold">Distrito Sur Fronterizo</span></h1>
+        <p class="hero-sub">Plataforma de Videoconferencias y Reuniones Virtuales</p>
+      </div>
+    </div>
+  </div>
 
-    // Credenciales oficiales de Firebase
-    const firebaseConfig = {
-      apiKey: "AIzaSyDefoT18tEWUZm5elMlS9XoS8KULEMQW9o",
-      authDomain: "videoconferencia-bf1a6.firebaseapp.com",
-      projectId: "videoconferencia-bf1a6",
-      storageBucket: "videoconferencia-bf1a6.firebasestorage.app",
-      messagingSenderId: "449587586923",
-      appId: "1:449587586923:web:e594c0bb281252b6084e2e",
-      measurementId: "G-E6L78BXYDS"
+  <!-- ROOMS -->
+  <section id="salas">
+    <div class="sec-head">
+      <div>
+        <h2>Salas activas</h2>
+      </div>
+      <button class="refresh-btn" id="refreshRooms" type="button">Actualizar lista</button>
+    </div>
+    <div class="rooms" id="roomsList">
+      <div class="empty" id="emptyRooms">
+        <b>Cargando salas activas…</b>
+        Un momento, estamos consultando la lista compartida.
+      </div>
+    </div>
+
+    <div class="steps-head">
+      <h3>Cómo entrar a una sala</h3>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="num">1</div>
+        <h3>Recibe el enlace</h3>
+        <p>Te llega por WhatsApp el enlace de invitados de la sala. Solo tienes que tocarlo.</p>
+      </article>
+      <article class="step">
+        <div class="num">2</div>
+        <h3>Permite el micrófono</h3>
+        <p>El navegador te pide permiso de micrófono (y de cámara solo si tu enlace la incluye). Toca “Permitir”.</p>
+      </article>
+      <article class="step">
+        <div class="num">3</div>
+        <h3>Ya estás dentro</h3>
+        <p>Escucha la reunión y habla cuando te den la palabra. Si no vas a hablar, deja el micrófono en silencio.</p>
+      </article>
+    </div>
+  </section>
+
+  </div>
+
+  <div id="viewAdmin" hidden>
+    <a class="backlink" href="#salas">&larr; Volver a las salas</a>
+  <!-- ADMIN PANEL -->
+  <section id="admin">
+    <div class="sec-head">
+      <div>
+        <h2>Panel de administración</h2>
+        <p>Desde aquí se crean las salas del centro de conferencias y se obtienen los enlaces para compartir.</p>
+      </div>
+    </div>
+    <div class="creator">
+      <h3>Crear una sala nueva</h3>
+      <p class="sub">Llena los datos y obtén los dos enlaces al instante: el de invitados, para compartir, y el de anfitrión, solo para quien dirige.</p>
+
+      <label class="f" for="roomName">Nombre de la sala</label>
+      <input class="input" id="roomName" type="text" placeholder="Ej. Reunión de equipo — lunes" autocomplete="off" maxlength="60">
+
+      <label class="f" for="hostName">Tu nombre (anfitrión)</label>
+      <input class="input" id="hostName" type="text" placeholder="Ej. Marco Herrera" autocomplete="name" maxlength="50">
+
+      <span class="f" id="modeLabel">Tipo de reunión</span>
+      <div class="modes" role="radiogroup" aria-labelledby="modeLabel">
+        <label class="mode">
+          <input type="radio" name="mode" value="grande" checked>
+          <span><b>Reunión grande — solo se ve al anfitrión</b><span>Los invitados ven únicamente a quien dirige y se escuchan entre sí. Pueden prender su cámara para saludar: solo el anfitrión los ve, y él puede apagar cámaras y micrófonos. Pensado para grupos grandes.</span></span>
+          <span class="tag">GRANDE</span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="pequena">
+          <span><b>Reunión con video para todos</b><span>Todos se ven entre sí. Cómodo hasta 7–10 personas con video prendido.</span></span>
+          <span class="tag">VIDEO</span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="audio">
+          <span><b>Solo audio</b><span>Nadie usa cámara. Lo más ligero para internet lento o datos móviles.</span></span>
+          <span class="tag">AUDIO</span>
+        </label>
+      </div>
+
+      <button class="btn" id="createBtn" type="button">Crear sala y obtener enlaces</button>
+      <button class="btn-secondary" id="joinToggle" type="button">Ya tengo un nombre de sala — entrar como invitado</button>
+      <p class="hint">La videollamada corre con VDO.Ninja y se abre en otra pestaña. Al entrar con un nombre de sala se respeta el tipo de reunión elegido arriba.</p>
+
+      <div class="result" id="result" aria-live="polite">
+        <h3 id="resultTitle">Sala lista</h3>
+        <p>Comparte el enlace de invitados por WhatsApp. Guarda el enlace de anfitrión solo para ti.</p>
+        <div class="linklabel">Enlace de invitados — para compartir</div>
+        <div class="linkrow">
+          <input id="guestLink" readonly value="">
+          <button class="b-teal" id="copyGuest" type="button">Copiar</button>
+          <a class="b-dark" id="waShare" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="linknote" id="guestNote"></p>
+        <div class="linklabel">Enlace de anfitrión — control de la sala</div>
+        <div class="linkrow">
+          <input id="hostLink" readonly value="">
+          <button class="b-ghost" id="copyHost" type="button">Copiar</button>
+          <a class="b-dark" id="openHost" href="#" target="_blank" rel="noopener">Abrir sala</a>
+        </div>
+        <p class="linknote" id="hostNote"></p>
+        <a class="btn-secondary" href="#salas" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:14px">Ver la lista de salas activas</a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <footer>
+    <span>Centro de Conferencias — Distrito Sur Fronterizo · Iglesia del Nazareno en México</span>
+    <span>Videollamadas con tecnología de VDO.Ninja</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var rooms = [];
+  var loading = true;
+  var loadFailed = false;
+  var FS_BASE = 'https://firestore.googleapis.com/v1/projects/videoconferencia-bf1a6/databases/(default)/documents/salas';
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+  function slugify(text){
+    return (text || '')
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[^a-z0-9]+/g,'-')
+      .replace(/^-+|-+$/g,'')
+      .slice(0, 32);
+  }
+  function modeInfo(value){
+    if(value === 'pequena') return { label:'Video para todos', guestParams:'&showgrid', note:'Todos con video',
+      guestDesc:'Quien entra con este enlace entra con video y audio: todos se ven entre sí.',
+      hostDesc:'Solo para quien dirige: entra con video y con el control de la sala (silenciar, expulsar y cerrar la sala).' };
+    if(value === 'audio') return { label:'Solo audio', guestParams:'&showgrid&novideo', note:'Solo audio',
+      guestDesc:'Quien entra con este enlace entra solo con audio, sin video: nadie usa cámara en esta sala.',
+      hostDesc:'Solo para quien dirige: entra solo con audio y con el control de la sala (silenciar, expulsar y cerrar la sala).' };
+    return { label:'Reunión grande · solo se ve al anfitrión', guestParams:'&broadcast', note:'Todos ven solo al anfitrión',
+      guestDesc:'Quien entra con este enlace ve únicamente al anfitrión y escucha a todos. Puede prender su cámara para saludar: solo el anfitrión lo ve, y el anfitrión puede apagarle la cámara y el micrófono desde su panel.',
+      hostDesc:'Solo para quien dirige: entra con video — es el único que todos ven —, ve a los invitados que prendan su cámara y puede apagarles la cámara y el micrófono, además de silenciar, expulsar y cerrar la sala.' };
+  }
+  function buildLinks(roomId, mode){
+    var info = modeInfo(mode);
+    return {
+      host: 'https://vdo.ninja/?director=' + roomId,
+      guest: 'https://vdo.ninja/?room=' + roomId + info.guestParams
     };
-
-    // Inicializar Firebase y Firestore
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    // Funciones globales para abrir y cerrar el modal del anfitrión
-    window.openHostPanel = function() {
-      document.getElementById('hostModal').style.display = 'flex';
-    };
-
-    window.closeHostPanel = function() {
-      document.getElementById('hostModal').style.display = 'none';
-    };
-
-    // Crear sala WebRTC Ilimitada
-    window.crearSala = async function() {
-      const roomInput = document.getElementById('roomNameInput');
-      const roomName = roomInput.value.trim();
-
-      if (!roomName) {
-        alert('Por favor, ingresa un nombre para la sala.');
-        return;
-      }
-
-      const cleanName = roomName.replace(/[^a-zA-Z0-9]/g, '');
-      const roomId = `DistritoSur_${cleanName}_${Math.floor(Math.random() * 100000)}`;
-
-      try {
-        await addDoc(collection(db, "salas"), {
-          titulo: roomName,
-          id: roomId,
-          creado: new Date()
-        });
-
-        roomInput.value = '';
-        unirseASala(roomId);
-      } catch (e) {
-        console.error("Error al crear la sala: ", e);
-        alert("Error al conectar con la base de datos.");
-      }
-    };
-
-    // Escuchar cambios en tiempo real y actualizar ambas listas (Principal y Anfitrión)
-    function escucharSalas() {
-      const listElement = document.getElementById('roomsList');
-      const hostListElement = document.getElementById('hostRoomsList');
-
-      onSnapshot(collection(db, "salas"), (snapshot) => {
-        listElement.innerHTML = '';
-        if (hostListElement) hostListElement.innerHTML = '';
-        
-        if (snapshot.empty) {
-          const emptyMsg = '<li>No hay salas activas en este momento.</li>';
-          listElement.innerHTML = emptyMsg;
-          if (hostListElement) hostListElement.innerHTML = emptyMsg;
-          return;
-        }
-
-        snapshot.forEach((docSnap) => {
-          const sala = docSnap.data();
-          const docId = docSnap.id;
-
-          // 1. Renderizado para la página principal (Solo Botón de Unirse, SIN botón de eliminar)
-          const liPublic = document.createElement('li');
-          liPublic.innerHTML = `
-            <div>
-              <span class="room-title">${sala.titulo}</span>
-              <span class="info-badge">Tiempo Ilimitado (WebRTC)</span>
-            </div>
-            <div class="actions">
-              <button class="btn-join" onclick="unirseASala('${sala.id}')">Unirse a la Conferencia</button>
-            </div>
-          `;
-          listElement.appendChild(liPublic);
-
-          // 2. Renderizado para el Panel del Anfitrión (Botón de Unirse + Botón de Eliminar)
-          if (hostListElement) {
-            const liHost = document.createElement('li');
-            liHost.innerHTML = `
-              <div>
-                <span class="room-title">${sala.titulo}</span>
-                <span class="info-badge">Tiempo Ilimitado (WebRTC)</span>
-              </div>
-              <div class="actions">
-                <button class="btn-join" onclick="unirseASala('${sala.id}')">Unirse a la Conferencia</button>
-                <button class="btn-danger" onclick="eliminarSala('${docId}')">Eliminar</button>
-              </div>
-            `;
-            hostListElement.appendChild(liHost);
-          }
-        });
-      });
+  }
+  function copyText(text, msg){
+    function done(){ toast(msg); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('Copia el enlace manualmente'); }
+      document.body.removeChild(ta);
     }
-
-    // Abrir la sala asegurando que el panel incluya retorno de video local
-    window.unirseASala = function(roomId) {
-      const urlNinja = `https://vdo.ninja/?room=${roomId}&showgrid`;
-      window.open(urlNinja, '_blank');
-    };
-
-    // Eliminar la sala en tiempo real
-    window.eliminarSala = async function(docId) {
-      if (confirm('¿Estás seguro de que deseas eliminar esta sala? Se quitará para todos los usuarios.')) {
-        try {
-          await deleteDoc(doc(db, "salas", docId));
-        } catch (e) {
-          console.error("Error al borrar la sala: ", e);
-        }
+  }
+  function renderRooms(){
+    var list = document.getElementById('roomsList');
+    if(!rooms.length){
+      if(loading){
+        list.innerHTML = '<div class="empty"><b>Cargando salas activas…</b>Un momento, estamos consultando la lista compartida.</div>';
+      } else if(loadFailed){
+        list.innerHTML = '<div class="empty"><b>No se pudo cargar la lista compartida</b>Revisa tu conexión y toca “Actualizar lista”. Las salas que crees desde aquí sí generan su enlace.</div>';
+      } else {
+        list.innerHTML = '<div class="empty"><b>No hay salas activas en este momento</b>Créala desde el Panel de administración — toma menos de un minuto.</div>';
       }
-    };
+      return;
+    }
+    list.innerHTML = '';
+    rooms.forEach(function(r){
+      var card = document.createElement('article');
+      card.className = 'room';
+      var live = document.createElement('span'); live.className='live'; live.textContent='Sala activa';
+      var h = document.createElement('h3'); h.textContent = r.name;
+      var p = document.createElement('p'); p.textContent = r.modeLabel + (r.host ? ' · Anfitrión: ' + r.host : '') + ' — ' + modeInfo(r.mode).guestDesc;
+      var actions = document.createElement('div'); actions.className='actions';
+      var aGuest = document.createElement('a'); aGuest.className='b-teal'; aGuest.href=r.guest; aGuest.target='_blank'; aGuest.rel='noopener'; aGuest.textContent='Unirse a la conferencia';
+      var aCopy = document.createElement('a'); aCopy.className='b-ghost'; aCopy.href='#'; aCopy.textContent='Copiar enlace';
+      aCopy.addEventListener('click', function(ev){ ev.preventDefault(); copyText(r.guest, 'Enlace de invitados copiado'); });
+      actions.appendChild(aGuest); actions.appendChild(aCopy);
+      if(r.docId){
+        var aDel = document.createElement('a'); aDel.className='b-danger'; aDel.href='#'; aDel.textContent='Eliminar';
+        aDel.addEventListener('click', function(ev){
+          ev.preventDefault();
+          if(aDel.getAttribute('data-confirm') === '1'){ deleteRoom(r); return; }
+          aDel.setAttribute('data-confirm','1'); aDel.textContent='¿Confirmar? Se quita para todos';
+          setTimeout(function(){ aDel.removeAttribute('data-confirm'); aDel.textContent='Eliminar'; }, 4000);
+        });
+        actions.appendChild(aDel);
+      }
+      card.appendChild(live); card.appendChild(h); card.appendChild(p); card.appendChild(actions);
+      list.appendChild(card);
+    });
+  }
+  function fsString(fields, key){
+    return (fields && fields[key] && fields[key].stringValue) ? fields[key].stringValue : '';
+  }
+  function loadRooms(){
+    fetch(FS_BASE, { method:'GET' })
+      .then(function(res){ if(!res.ok) throw new Error('load'); return res.json(); })
+      .then(function(data){
+        loading = false; loadFailed = false;
+        var docs = data.documents || [];
+        rooms = docs.map(function(d){
+          var f = d.fields || {};
+          var roomId = fsString(f, 'id');
+          var modo = fsString(f, 'modo') || 'grande';
+          var links = buildLinks(roomId, modo);
+          return {
+            docId: d.name ? d.name.split('/').pop() : '',
+            id: roomId,
+            name: fsString(f, 'titulo') || roomId,
+            host: '',
+            mode: modo,
+            modeLabel: modeInfo(modo).label,
+            guest: links.guest,
+            hostLink: links.host
+          };
+        }).filter(function(r){ return r.id; });
+        renderRooms();
+      })
+      .catch(function(){ loading = false; loadFailed = true; renderRooms(); });
+  }
+  function saveRoom(room){
+    var body = { fields: {
+      titulo: { stringValue: room.name },
+      id: { stringValue: room.id },
+      modo: { stringValue: room.mode },
+      creado: { timestampValue: new Date().toISOString() }
+    }};
+    fetch(FS_BASE, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) })
+      .then(function(res){ if(!res.ok) throw new Error('save'); return res.json(); })
+      .then(function(){ toast('Sala creada y guardada en la lista compartida'); loadRooms(); })
+      .catch(function(){ toast('La sala se creó, pero no se pudo guardar en la lista compartida'); });
+  }
+  function deleteRoom(room){
+    fetch(FS_BASE + '/' + encodeURIComponent(room.docId), { method:'DELETE' })
+      .then(function(res){ if(!res.ok) throw new Error('del'); toast('Sala eliminada para todos'); loadRooms(); })
+      .catch(function(){ toast('No se pudo eliminar la sala'); });
+  }
+  document.getElementById('createBtn').addEventListener('click', function(){
+    var nameInput = document.getElementById('roomName');
+    var hostInput = document.getElementById('hostName');
+    var name = nameInput.value.trim();
+    if(!name){ toast('Escribe primero el nombre de la sala'); nameInput.focus(); return; }
+    var modeEl = document.querySelector('input[name="mode"]:checked');
+    var mode = modeEl ? modeEl.value : 'grande';
+    var clean = name.replace(/[^a-zA-Z0-9]/g, '');
+    var roomId = 'DistritoSur_' + (clean || 'Sala') + '_' + Math.floor(10000 + Math.random() * 90000);
+    var links = buildLinks(roomId, mode);
+    var info = modeInfo(mode);
+    var room = { docId: '', id: roomId, name: name, host: hostInput.value.trim(), mode: mode, modeLabel: info.label, hostLink: links.host, guest: links.guest };
+    rooms.unshift(room);
+    saveRoom(room);
+    document.getElementById('guestLink').value = links.guest;
+    document.getElementById('hostLink').value = links.host;
+    document.getElementById('guestNote').textContent = info.guestDesc;
+    document.getElementById('hostNote').textContent = info.hostDesc;
+    document.getElementById('openHost').href = links.host;
+    document.getElementById('resultTitle').textContent = 'Sala lista: ' + name;
+    var waText = 'Te invito a la reunión "' + name + '" del Distrito Sur Fronterizo. Entra aquí: ' + links.guest + ' — Toca el enlace, permite el micrófono y mantenlo en silencio hasta que te toque hablar.';
+    document.getElementById('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(waText);
+    document.getElementById('result').classList.add('show');
+    renderRooms();
+    document.getElementById('result').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  });
+  document.getElementById('copyGuest').addEventListener('click', function(){
+    copyText(document.getElementById('guestLink').value, 'Enlace de invitados copiado');
+  });
+  document.getElementById('copyHost').addEventListener('click', function(){
+    copyText(document.getElementById('hostLink').value, 'Enlace de anfitrión copiado');
+  });
+  document.getElementById('joinToggle').addEventListener('click', function(){
+    var nameInput = document.getElementById('roomName');
+    var name = nameInput.value.trim();
+    if(!name){ toast('Escribe el código de la sala en el primer campo'); nameInput.focus(); return; }
+    var roomId = name.replace(/\s+/g, '');
+    /* Respeta el tipo de reunión elegido arriba: usa los mismos parámetros
+       que el enlace de invitados de esa sala (grande = modo transmisión,
+       solo audio = sin video). */
+    var modeEl = document.querySelector('input[name="mode"]:checked');
+    var mode = modeEl ? modeEl.value : 'grande';
+    var url = 'https://vdo.ninja/?room=' + encodeURIComponent(roomId) + modeInfo(mode).guestParams;
+    window.open(url, '_blank', 'noopener');
+  });
+  document.getElementById('refreshRooms').addEventListener('click', function(){ loading = true; renderRooms(); loadRooms(); });
+  renderRooms();
+  loadRooms();
+  setInterval(loadRooms, 25000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) loadRooms(); });
 
-    // Iniciar escucha
-    escucharSalas();
-  </script>
+  /* Vistas: la página principal muestra las salas; el panel de administración
+     (crear sala) vive en su propia vista, como otra página (#/admin). */
+  var viewHome = document.getElementById('viewHome');
+  var viewAdmin = document.getElementById('viewAdmin');
+  function applyView(){
+    var isAdmin = location.hash.indexOf('#/admin') === 0;
+    viewAdmin.hidden = !isAdmin;
+    viewHome.hidden = isAdmin;
+    if(isAdmin){ window.scrollTo(0, 0); return; }
+    var id = location.hash.replace('#', '');
+    if(id && id.charAt(0) !== '/'){
+      var el = document.getElementById(id);
+      if(el){ setTimeout(function(){ el.scrollIntoView(); }, 0); }
+    } else if(!id){ window.scrollTo(0, 0); }
+  }
+  window.addEventListener('hashchange', applyView);
+  applyView();
+})();
+</script>
 </body>
 </html>
